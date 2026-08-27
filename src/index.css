@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme {
+  --color-neo-pink: #FF90E8;
+  --color-neo-green: #23A094;
+  --color-neo-yellow: #FFC900;
+  --color-neo-bg: #F4F4F0;
+}
+
+/* Custom Utilities untuk Neo-Brutalism */
+.shadow-neo {
+  box-shadow: 6px 6px 0px 0px rgba(0,0,0,1);
+}
+
+.shadow-neo-sm {
+  box-shadow: 4px 4px 0px 0px rgba(0,0,0,1);
+}
+
+/* Animasi untuk teks berjalan */
+.animate-marquee {
+  animation: marquee 15s linear infinite;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); } 
+}

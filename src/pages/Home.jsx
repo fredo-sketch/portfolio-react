@@ -1,0 +1,113 @@
+import Marquee from '../components/Marquee';
+import ProjectCard from '../components/ProjectCard';
+
+export default function Home() {
+  // Fungsi buat scroll otomatis ke section myprojects
+  const scrollToProjects = () => {
+    const element = document.getElementById('myprojects');
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+  const projects = [
+    {
+      id: 1,
+      title: "CHILL",
+      desc: "Netflix-style media streaming platform interface, built with React.js and Tailwind CSS.",
+      tag: "Interface / React",
+      tagColor: "bg-neo-green",
+      image: "/chill.png",
+      link: "https://chill-react-plum.vercel.app"
+    },
+    {
+      id: 2,
+      title: "BakeMeLater",
+      desc: "E-commerce website for artisan bakery products, built with React and Tailwind CSS, connected to a Node.js/Express backend.",
+      tag: "E-commerce / React",
+      tagColor: "bg-neo-pink",
+      image: "/bakemelater.png",
+      link: "https://bake-me-later.vercel.app"
+    },
+    {
+      id: 3,
+      title: "WeLink Customer",
+      desc: "Shared loyalty platform for Indonesian SMEs - developed as a project for the GEMASTIK Business Development competition.",
+      tag: "Mobile App / Flutter",
+      tagColor: "bg-neo-yellow",
+      image: "/customer.png",
+      link: "https://welink-app-bice.vercel.app"
+    },
+    {
+      id: 4,
+      title: "WeLink Merchant",
+      desc: "Shared loyalty platform for Indonesian SMEs - developed as a project for the GEMASTIK Business Development competition.",
+      tag: "Mobile App / Flutter",
+      tagColor: "bg-neo-yellow",
+      image: "/merchant.png",
+      link: "https://welink-merchant.vercel.app/"
+    }
+  ];
+
+  return (
+    <main>
+      {/* Hero Section */}
+      <section className="flex flex-col md:flex-row border-b-4 border-black bg-neo-bg">
+        <div className="w-full md:w-1/2 p-8 md:p-16 flex flex-col justify-center order-2 md:order-1 border-t-4 md:border-t-0 md:border-r-4 border-black">
+          <h1 className="text-5xl md:text-7xl font-bold uppercase leading-tight mb-6">
+            Fullstack Developer
+          </h1>
+          <p className="text-lg md:text-xl font-medium mb-8 max-w-md">
+         Hello world 👋, my name is Yepta. I'm an Information Systems student at UNNES who's lowkey obsessed with building robust full-stack apps and clean database systems. On a mission to write code that actually makes an impact and brings cool digital ideas to life.
+          </p>
+          <div className="flex flex-wrap gap-4">
+            <button  onClick={scrollToProjects} className="bg-neo-yellow border-4 border-black px-6 py-3 font-bold uppercase shadow-neo hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-neo-sm transition-all">
+              See My Projects
+            </button>
+        <a 
+    href="https://www.instagram.com/sandlab.studio/" 
+    target="_blank" 
+    rel="noreferrer"
+    className="bg-white border-4 border-black px-6 py-3 font-bold uppercase shadow-neo hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-neo-sm transition-all inline-block text-center"
+  >
+    Web Services
+  </a>
+</div>
+        </div>
+
+        <div className="w-full md:w-1/2 p-8 flex items-center justify-center bg-white relative overflow-hidden order-1 md:order-2">
+          <div className="w-64 h-64 md:w-96 md:h-96 rounded-full border-4 border-black overflow-hidden relative z-10 bg-neo-bg">
+             <img src="/profile.jpeg" alt="Profile" className="w-full h-full object-cover" />
+          </div>
+          <div className="absolute top-10 right-10 md:top-20 md:right-20 w-24 h-24 bg-neo-pink rounded-full border-4 border-black"></div>
+        </div>
+      </section>
+
+      {/* Marquee Teks Gerak */}
+      <Marquee />
+
+      {/* Main Content Area */}
+      <section className="p-8 md:p-16 bg-white">
+
+        {/* Selected Works Title */}
+        <h2 id="myprojects" className="text-4xl md:text-5xl font-bold uppercase mb-10 border-b-4 border-black inline-block pb-2">
+          My Projects
+        </h2>
+
+        {/* Portfolio Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
+          {projects.map((project) => (
+            <ProjectCard 
+              key={project.id}
+              title={project.title}
+              desc={project.desc}
+              tag={project.tag}
+              tagColor={project.tagColor}
+              image={project.image}
+              link={project.link}
+            />
+          ))}
+        </div>
+      </section>
+    </main>
+  );
+}
