@@ -64,7 +64,7 @@ export default function Home() {
               See My Projects
             </button>
         <a 
-    href="https://www.instagram.com/sandlab.studio/" 
+    href="https://sandlab-studio.vercel.app/" 
     target="_blank" 
     rel="noreferrer"
     className="bg-white border-4 border-black px-6 py-3 font-bold uppercase shadow-neo hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-neo-sm transition-all inline-block text-center"
