@@ -28,7 +28,7 @@ export default function SoundToggle() {
       osc.type = 'triangle';
       osc.frequency.setValueAtTime(660, now);
       osc.frequency.exponentialRampToValueAtTime(330, now + 0.06);
-      gain.gain.setValueAtTime(0.08, now); // volume, naikkan kalau kurang kedengeran
+      gain.gain.setValueAtTime(0.8, now); // volume, naikkan kalau kurang kedengeran
       gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
       osc.connect(gain).connect(ctx.destination);
       osc.start(now);
