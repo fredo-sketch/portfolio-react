@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { SiReact, SiTailwindcss, SiNodedotjs, SiExpress, SiMysql, SiFlutter } from 'react-icons/si';
-import { playPop, playBounce } from '../utils/sound';
+import { playPop, playBounce, unlock } from '../utils/sound';
 
 // Ganti isi daftar ini sesuai skill kamu
 const BALLS = [
@@ -41,7 +41,11 @@ export default function TechBalls() {
       const maxY = box.clientHeight - size;
 
       balls.forEach((b) => {
-        if (b.dragging) return;
+        if (b.dragging) {
+          b.vx *= 0.8; // tangan diam = kecepatan bola ikut turun
+          b.vy *= 0.8;
+          return;
+        }
         if (!calm) b.vy += GRAVITY;
         b.x += b.vx;
         b.y += b.vy;
@@ -95,7 +99,56 @@ export default function TechBalls() {
     }
 
     tick();
-    return () => cancelAnimationFrame(frame);
+
+    // Kursor atau jari yang lewat ikut mendorong bola
+    let last = null;
+    const sweep = (clientX, clientY) => {
+      const rect = box.getBoundingClientRect();
+      const p = { x: clientX - rect.left, y: clientY - rect.top, t: performance.now() };
+      const from = last;
+      last = p;
+      if (!from || p.t - from.t > 100 || state.current.some((b) => b.dragging)) return;
+
+      const mx = p.x - from.x;
+      const my = p.y - from.y;
+      const len = Math.hypot(mx, my);
+      if (len < 1) return;
+      const half = ballRefs.current[0].offsetWidth / 2;
+
+      state.current.forEach((b) => {
+        const cx = b.x + half;
+        const cy = b.y + half;
+        // titik terdekat di lintasan, biar gerakan cepat nggak tembus
+        const k = clamp(((cx - from.x) * mx + (cy - from.y) * my) / (len * len), 0, 1);
+        const dx = cx - (from.x + mx * k);
+        const dy = cy - (from.y + my * k);
+        const dist = Math.hypot(dx, dy) || 0.01;
+        if (dist > half + 10) return;
+
+        const nx = dx / dist;
+        const ny = dy / dist;
+        const force = clamp(len * 0.6, 2, 18);
+        if (b.vx * nx + b.vy * ny >= force * 0.5) return; // sudah terdorong
+        b.vx = nx * force;
+        b.vy = ny * force;
+        playBounce(force);
+      });
+    };
+    const onMouse = (e) => { if (e.pointerType !== 'touch') sweep(e.clientX, e.clientY); };
+    const onTouch = (e) => sweep(e.touches[0].clientX, e.touches[0].clientY);
+
+    window.addEventListener('pointermove', onMouse);
+    window.addEventListener('touchmove', onTouch, { passive: true });
+    window.addEventListener('pointerdown', unlock);
+    window.addEventListener('touchend', unlock);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('pointermove', onMouse);
+      window.removeEventListener('touchmove', onTouch);
+      window.removeEventListener('pointerdown', unlock);
+      window.removeEventListener('touchend', unlock);
+    };
   }, []);
 
   const grab = (i) => (e) => {

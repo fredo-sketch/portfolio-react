@@ -5,7 +5,7 @@ let lastHit = 0;
 export const setMuted = (value) => { muted = value; };
 
 // Panggil dari klik/sentuhan, karena browser memblokir suara sebelum ada interaksi
-function unlock() {
+export function unlock() {
   const Ctx = window.AudioContext || window.webkitAudioContext;
   if (!Ctx) return null;
   ctx ??= new Ctx();
@@ -37,9 +37,11 @@ export function playPop() {
   if (!muted && unlock()) tone('sine', 300, 700, 0.12, 0.1);
 }
 
-// Bola mantul/tabrakan: "duk" rendah, hanya kalau cukup kencang
+// Bola mantul/tabrakan: tiap benturan bunyi, makin kencang makin keras
 export function playBounce(speed) {
-  if (muted || !ctx || speed < 4 || performance.now() - lastHit < 70) return;
+  if (muted || !ctx || speed < 1.2) return;
+  if (performance.now() - lastHit < 25) return; // cegah suara numpuk di frame yang sama
   lastHit = performance.now();
-  tone('sine', 190, 80, Math.min(speed / 150, 0.14), 0.12);
+  const pitch = 0.85 + Math.random() * 0.3; // sedikit acak biar nggak monoton
+  tone('sine', 220 * pitch, 90 * pitch, Math.min(0.02 + speed / 120, 0.16), 0.09);
 }
