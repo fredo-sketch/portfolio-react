@@ -48,5 +48,5 @@ export function playBounce(speed) {
   if (performance.now() - lastHit < 25) return; // cegah suara numpuk di frame yang sama
   lastHit = performance.now();
   const pitch = 0.85 + Math.random() * 0.3; // sedikit acak biar nggak monoton
-  tone('triangle', 320 * pitch, 130 * pitch, Math.min(0.3 + speed / 25, 0.9), 0.11);
+  tone('triangle', 320 * pitch, 130 * pitch, Math.min(0.12 + speed / 50, 0.45), 0.11);
 }
