@@ -16,23 +16,7 @@ export default function SoundToggle() {
     if (muted) return;
 
     const play = (e) => {
-      if (!e.target.closest('button, a')) return;
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!Ctx) return;
-      const ctx = (audioRef.current ??= new Ctx());
-      ctx.resume();
-
-      const now = ctx.currentTime;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(660, now);
-      osc.frequency.exponentialRampToValueAtTime(330, now + 0.06);
-      gain.gain.setValueAtTime(0.7, now); 
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
-      osc.connect(gain).connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.08);
+      if (e.target.closest('button, a')) playClick();
     };
 
     document.addEventListener('click', play, true);
