@@ -29,12 +29,12 @@ function tone(type, from, to, volume, length) {
 
 // Tombol: "tik"
 export function playClick() {
-  if (!muted && unlock()) tone('triangle', 660, 330, 0.08, 0.08);
+  if (!muted && unlock()) tone('triangle', 660, 330, 0.5, 0.08);
 }
 
 // Bola diambil: "pop" naik
 export function playPop() {
-  if (!muted && unlock()) tone('sine', 300, 700, 0.12, 0.1);
+  if (!muted && unlock()) tone('sine', 300, 700, 0.3, 0.1);
 }
 
 // Bola mantul/tabrakan: tiap benturan bunyi, makin kencang makin keras
@@ -43,5 +43,5 @@ export function playBounce(speed) {
   if (performance.now() - lastHit < 25) return; // cegah suara numpuk di frame yang sama
   lastHit = performance.now();
   const pitch = 0.85 + Math.random() * 0.3; // sedikit acak biar nggak monoton
-  tone('sine', 220 * pitch, 90 * pitch, Math.min(0.02 + speed / 120, 0.16), 0.09);
+  tone('sine', 220 * pitch, 90 * pitch, Math.min(0.05 + speed / 60, 0.35));
 }
