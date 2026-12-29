@@ -42,11 +42,31 @@ export function playPop() {
   if (!muted && unlock()) tone('sine', 300, 700, 0.3, 0.1);
 }
 
-// Bola mantul/tabrakan: tiap benturan bunyi, makin kencang makin keras
+// Bola mantul: "duk" empuk seperti bola karet
+const BOUNCE_SOUND = {
+  floor: 0.5, // volume maksimal kena lantai
+  other: 0.18, // volume maksimal kena bola/dinding
+  minSpeed: 3, // benturan lebih pelan dari ini diam
+  gap: 90, // jeda minimal antar bunyi (ms)
+};
+
 export function playBounce(speed, floor = false) {
-  if (muted || !ctx || speed < 1.2) return;
-  if (performance.now() - lastHit < 25) return; // cegah suara numpuk di frame yang sama
+  if (muted || !ctx || speed < BOUNCE_SOUND.minSpeed) return;
+  if (performance.now() - lastHit < BOUNCE_SOUND.gap) return;
   lastHit = performance.now();
-  const pitch = 0.85 + Math.random() * 0.3; // sedikit acak biar nggak monoton
-  tone('triangle', 320 * pitch, 130 * pitch, floor ? Math.min(0.35 + speed / 30, 0.8) : Math.min(0.12 + speed / 50, 0.45), 0.11);
+
+  const max = floor ? BOUNCE_SOUND.floor : BOUNCE_SOUND.other;
+  const volume = max * Math.min(speed / 14, 1);
+  const now = ctx.currentTime;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(floor ? 210 : 280, now);
+  osc.frequency.exponentialRampToValueAtTime(floor ? 75 : 140, now + 0.12);
+  gain.gain.setValueAtTime(0.001, now);
+  gain.gain.exponentialRampToValueAtTime(volume, now + 0.008); // awalan halus, tanpa "cetek"
+  gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+  osc.connect(gain).connect(output);
+  osc.start(now);
+  osc.stop(now + 0.16);
 }
