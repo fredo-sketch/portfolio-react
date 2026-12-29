@@ -1,5 +1,7 @@
 import Marquee from '../components/Marquee';
-import ProjectCard from '../components/ProjectCard';
+import ProjectShowcase from '../components/ProjectShowcase';
+import About from '../components/About';
+import Skills from '../components/Skills';
 import CertificateCard from '../components/CertificateCard';
 import TechBalls from '../components/TechBalls';
 
@@ -75,7 +77,11 @@ const certificates = [
     <main>
       {/* Hero Section */}
       <section className="relative isolate overflow-hidden flex flex-col md:flex-row border-b-4 border-black bg-neo-bg">
-        <div className="w-full md:w-1/2 p-8 pb-24 md:p-16 md:pb-28 flex flex-col justify-center order-2 md:order-1 border-t-4 md:border-t-0 md:border-r-4 border-black">
+        <div className="w-full md:w-1/2 p-8 pb-24 md:p-16 md:pb-28 flex flex-col justify-center relative isolate overflow-hidden order-2 md:order-1 border-t-4 md:border-t-0 md:border-r-4 border-black">
+          <div aria-hidden="true" className="absolute top-6 left-0 -z-10 flex w-max animate-marquee whitespace-nowrap text-8xl md:text-9xl font-bold uppercase opacity-[0.06] select-none">
+            <span className="pr-8">React • Node • Flutter •</span>
+            <span className="pr-8">React • Node • Flutter •</span>
+          </div>
           <h1 className="text-5xl md:text-7xl font-bold uppercase leading-tight mb-6">
             Fullstack Developer
           </h1>
@@ -109,30 +115,20 @@ const certificates = [
       {/* Marquee Teks Gerak */}
       <Marquee />
 
+      <About projectCount={projects.length} certificateCount={certificates.length} />
+      <Skills />
+
       {/* Main Content Area */}
       <section className="p-8 md:p-16 bg-white">
 
         {/* Selected Works Title */}
-        <h2 id="myprojects" className="text-4xl md:text-5xl font-bold uppercase mb-10 border-b-4 border-black inline-block pb-2">
+        <h2 id="myprojects" className="scroll-mt-28 text-4xl md:text-5xl font-bold uppercase mb-10 border-b-4 border-black inline-block pb-2">
           My Projects
         </h2>
 
-        {/* Portfolio Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
-          {projects.map((project) => (
-            <ProjectCard 
-              key={project.id}
-              title={project.title}
-              desc={project.desc}
-              tag={project.tag}
-              tagColor={project.tagColor}
-              image={project.image}
-              link={project.link}
-            />
-          ))}
-        </div>
+        <ProjectShowcase projects={projects} />
       </section>
-      <section id="certificates" className="p-8 md:p-16 bg-neo-bg border-t-4 border-black">
+      <section id="certificates" className="scroll-mt-20 p-8 md:p-16 bg-neo-bg border-t-4 border-black">
   <div className="max-w-4xl mx-auto">
     <h2 className="text-4xl md:text-5xl font-bold uppercase mb-10 border-b-4 border-black inline-block pb-2">
       My Certificates

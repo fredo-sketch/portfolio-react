@@ -1,13 +1,14 @@
 import { useEffect, useRef } from 'react';
+import { SiReact, SiTailwindcss, SiNodedotjs, SiExpress, SiMysql, SiFlutter } from 'react-icons/si';
 
 // Ganti isi daftar ini sesuai skill kamu
 const BALLS = [
-  { label: 'React', color: 'bg-neo-yellow' },
-  { label: 'Tailwind', color: 'bg-neo-green' },
-  { label: 'Node', color: 'bg-neo-pink' },
-  { label: 'Express', color: 'bg-white' },
-  { label: 'MySQL', color: 'bg-neo-yellow' },
-  { label: 'Flutter', color: 'bg-neo-green' },
+  { label: 'React', Icon: SiReact, color: 'bg-neo-yellow' },
+  { label: 'Tailwind', Icon: SiTailwindcss, color: 'bg-neo-green' },
+  { label: 'Node', Icon: SiNodedotjs, color: 'bg-neo-pink' },
+  { label: 'Express', Icon: SiExpress, color: 'bg-white' },
+  { label: 'MySQL', Icon: SiMysql, color: 'bg-neo-yellow' },
+  { label: 'Flutter', Icon: SiFlutter, color: 'bg-neo-green' },
 ];
 
 const GRAVITY = 0.5;
@@ -121,6 +122,9 @@ export default function TechBalls() {
       {BALLS.map((ball, i) => (
         <div
           key={ball.label}
+          title={ball.label}
+          aria-label={ball.label}
+          role="img"
           ref={(el) => { ballRefs.current[i] = el; }}
           onPointerDown={grab(i)}
           onPointerMove={move(i)}
@@ -128,7 +132,7 @@ export default function TechBalls() {
           onPointerCancel={drop(i)}
           className={`${ball.color} absolute top-0 left-0 w-14 h-14 md:w-20 md:h-20 rounded-full border-4 border-black flex items-center justify-center text-[10px] md:text-xs font-bold uppercase select-none touch-none cursor-grab active:cursor-grabbing pointer-events-auto`}
         >
-          {ball.label}
+          <ball.Icon className="w-7 h-7 md:w-10 md:h-10 pointer-events-none" aria-hidden="true" />
         </div>
       ))}
     </div>

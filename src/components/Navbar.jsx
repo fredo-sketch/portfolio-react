@@ -1,9 +1,34 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 
+const LINKS = [
+  ['about', 'About'],
+  ['skills', 'Skills'],
+  ['myprojects', 'Projects'],
+  ['certificates', 'Certificates'],
+  ['collaborate', 'Collaborate'],
+];
+
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [active, setActive] = useState('');
+
+  // Tandai section yang lagi dilihat
+  useEffect(() => {
+    const onScroll = () => {
+      const atBottom = window.innerHeight + window.scrollY >= document.body.scrollHeight - 2;
+      let current = '';
+      LINKS.forEach(([id]) => {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= 160) current = id;
+      });
+      setActive(atBottom ? LINKS[LINKS.length - 1][0] : current);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   // Fungsi buat scroll mulus ke section tertentu berdasarkan ID
   const scrollToSection = (id) => {
@@ -22,19 +47,16 @@ export default function Navbar() {
       </Link>
 
       {/* Desktop Menu */}
-      <div className="hidden md:flex items-center gap-8 font-bold text-lg">
-        <button 
-          onClick={() => scrollToSection('myprojects')} 
-          className="hover:text-neo-pink transition-colors text-left uppercase"
-        >
-          My Projects
-        </button>
-        <button 
-          onClick={() => scrollToSection('collaborate')} 
-          className="hover:text-neo-pink transition-colors text-left uppercase"
-        >
-          Collaborate
-        </button>
+      <div className="hidden md:flex items-center gap-3 font-bold text-base">
+        {LINKS.map(([id, label]) => (
+          <button
+            key={id}
+            onClick={() => scrollToSection(id)}
+            className={`px-3 py-1 uppercase border-2 ${active === id ? 'bg-neo-yellow border-black' : 'border-transparent hover:text-neo-pink'}`}
+          >
+            {label}
+          </button>
+        ))}
       </div>
 
       {/* Mobile Hamburger Button */}
@@ -48,19 +70,15 @@ export default function Navbar() {
       {/* Mobile Menu Dropdown */}
       {isOpen && (
         <div className="absolute top-full left-0 w-full bg-white border-b-4 border-black flex flex-col p-6 gap-4 font-bold md:hidden">
-          <button 
-            onClick={() => scrollToSection('myprojects')} 
-            className="border-b-2 border-black pb-2 text-xl text-left uppercase"
-          >
-            My Projects
-          </button>
-          <button 
-            onClick={() => scrollToSection('collaborate')} 
-            className="border-b-2 border-black pb-2 text-xl text-left uppercase"
-          >
-            Collaborate
-          </button>
-
+          {LINKS.map(([id, label]) => (
+            <button
+              key={id}
+              onClick={() => scrollToSection(id)}
+              className={`border-b-2 border-black pb-2 text-xl text-left uppercase ${active === id ? 'bg-neo-yellow px-2' : ''}`}
+            >
+              {label}
+            </button>
+          ))}
         </div>
       )}
     </nav>
