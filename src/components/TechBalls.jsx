@@ -140,6 +140,17 @@ export default function TechBalls() {
     window.addEventListener('pointermove', onMouse);
     window.addEventListener('touchmove', onTouch, { passive: true });
     window.addEventListener('pointerdown', unlock);
+    // Suara diblokir sebelum klik pertama, jadi di klik itu bola dilempar lagi
+    const toss = () => {
+      unlock();
+      if (calm || box.getBoundingClientRect().bottom < 0) return;
+      state.current.forEach((b) => {
+        if (b.dragging) return;
+        b.vy = -(9 + Math.random() * 5);
+        b.vx = (Math.random() - 0.5) * 8;
+      });
+    };
+    window.addEventListener('click', toss, { once: true });
     window.addEventListener('touchend', unlock);
 
     return () => {
@@ -147,6 +158,7 @@ export default function TechBalls() {
       window.removeEventListener('pointermove', onMouse);
       window.removeEventListener('touchmove', onTouch);
       window.removeEventListener('pointerdown', unlock);
+      window.removeEventListener('click', toss);
       window.removeEventListener('touchend', unlock);
     };
   }, []);

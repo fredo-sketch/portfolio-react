@@ -8,7 +8,7 @@ export default function About({ projectCount, certificateCount }) {
       </h2>
       <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
         <div className={`${card} col-span-2 md:col-span-1 md:row-span-2 bg-neo-pink flex flex-col gap-4`}>
-          <img src="/profile.jpeg" alt="Yepta" className="w-full aspect-square md:aspect-auto md:flex-1 min-h-0 object-cover border-4 border-black" />
+          <img src="/profile.webp" alt="Yepta" className="w-full aspect-square md:aspect-auto md:flex-1 min-h-0 object-cover border-4 border-black" />
           <p className="font-bold uppercase">Yepta Fredo Januarta</p>
         </div>
         <div className={`${card} col-span-2 bg-neo-bg`}>

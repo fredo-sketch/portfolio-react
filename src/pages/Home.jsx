@@ -2,7 +2,7 @@ import Marquee from '../components/Marquee';
 import ProjectShowcase from '../components/ProjectShowcase';
 import About from '../components/About';
 import Skills from '../components/Skills';
-import CertificateCard from '../components/CertificateCard';
+import LazyCertificate from '../components/LazyCertificate';
 import TechBalls from '../components/TechBalls';
 
 export default function Home() {
@@ -20,7 +20,7 @@ export default function Home() {
       desc: "Netflix-style media streaming platform interface, built with React.js and Tailwind CSS.",
       tag: "Interface / React",
       tagColor: "bg-neo-green",
-      image: "/chill.png",
+      image: "/chill.webp",
       link: "https://chill-react-plum.vercel.app"
     },
     {
@@ -29,7 +29,7 @@ export default function Home() {
       desc: "E-commerce website for artisan bakery products, built with React and Tailwind CSS, connected to a Node.js/Express backend.",
       tag: "Web App",
       tagColor: "bg-neo-pink",
-      image: "/bakemelater.png",
+      image: "/bakemelater.webp",
       link: "https://bake-me-later.vercel.app"
     },
     {
@@ -38,7 +38,7 @@ export default function Home() {
       desc: "Shared loyalty platform for Indonesian SMEs - developed as a project for the GEMASTIK Business Development competition.",
       tag: "Mobile App / Flutter",
       tagColor: "bg-neo-yellow",
-      image: "/customer.png",
+      image: "/customer.webp",
       link: "https://welink-app-bice.vercel.app"
     },
     {
@@ -47,7 +47,7 @@ export default function Home() {
       desc: "Shared loyalty platform for Indonesian SMEs - developed as a project for the GEMASTIK Business Development competition.",
       tag: "Mobile App / Flutter",
       tagColor: "bg-neo-yellow",
-      image: "/merchant.png",
+      image: "/merchant.webp",
       link: "https://welink-merchant.vercel.app/"
     },
      {
@@ -56,7 +56,7 @@ export default function Home() {
       desc: "A parcel delivery web application designed for three roles: customers, couriers, and admins. Send, track, deliver, and manage packages (all on a single platform—with transparent pricing and real-time notifications.)",
       tag: "Web App",
       tagColor: "bg-neo-pink",
-      image: "/phelya.png",
+      image: "/phelya.webp",
       link: "https://phelya-express.vercel.app/"
     }
   ];
@@ -105,7 +105,7 @@ const certificates = [
 
         <div className="w-full md:w-1/2 p-8 flex items-center justify-center bg-white relative overflow-hidden order-1 md:order-2">
           <div className="w-64 h-64 md:w-96 md:h-96 rounded-full border-4 border-black overflow-hidden relative z-10 bg-neo-bg">
-             <img src="/profile.jpeg" alt="Profile" className="w-full h-full object-cover" />
+             <img src="/profile.webp" alt="Profile" className="w-full h-full object-cover" />
           </div>
           <div className="absolute top-10 right-10 md:top-20 md:right-20 w-24 h-24 bg-neo-pink rounded-full border-4 border-black"></div>
         </div>
@@ -136,7 +136,7 @@ const certificates = [
 
     <div className="w-full">
       {certificates.map((cert) => (
-        <CertificateCard
+        <LazyCertificate
   key={cert.id}
   title={cert.title}
   issuer={cert.issuer}
