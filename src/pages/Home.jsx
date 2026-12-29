@@ -24,7 +24,7 @@ export default function Home() {
       id: 2,
       title: "BakeMeLater",
       desc: "E-commerce website for artisan bakery products, built with React and Tailwind CSS, connected to a Node.js/Express backend.",
-      tag: "E-commerce / React",
+      tag: "Web App",
       tagColor: "bg-neo-pink",
       image: "/bakemelater.png",
       link: "https://bake-me-later.vercel.app"
@@ -46,6 +46,15 @@ export default function Home() {
       tagColor: "bg-neo-yellow",
       image: "/merchant.png",
       link: "https://welink-merchant.vercel.app/"
+    },
+     {
+      id: 5,
+      title: "Phelya Express",
+      desc: "A parcel delivery web application designed for three roles: customers, couriers, and admins. Send, track, deliver, and manage packages (all on a single platform—with transparent pricing and real-time notifications.)",
+      tag: "Web App",
+      tagColor: "bg-neo-pink",
+      image: "/phelya.png",
+      link: "https://phelya-express.vercel.app/"
     }
   ];
 const certificates = [
