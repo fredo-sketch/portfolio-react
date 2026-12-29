@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
+import SoundToggle from './SoundToggle';
 
 const LINKS = [
   ['about', 'About'],
@@ -47,7 +48,7 @@ export default function Navbar() {
       </Link>
 
       {/* Desktop Menu */}
-      <div className="hidden md:flex items-center gap-3 font-bold text-base">
+      <div className="hidden lg:flex flex-1 justify-end items-center gap-3 mr-3 font-bold text-base">
         {LINKS.map(([id, label]) => (
           <button
             key={id}
@@ -59,17 +60,22 @@ export default function Navbar() {
         ))}
       </div>
 
+      <div className="flex items-center gap-3">
+      <SoundToggle />
+
       {/* Mobile Hamburger Button */}
       <button 
-        className="md:hidden border-2 border-black p-1 bg-neo-yellow shadow-neo-sm active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
+        className="lg:hidden border-2 border-black p-1 bg-neo-yellow shadow-neo-sm active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
         onClick={() => setIsOpen(!isOpen)}
       >
         {isOpen ? <X size={28} /> : <Menu size={28} />}
       </button>
 
+      </div>
+
       {/* Mobile Menu Dropdown */}
       {isOpen && (
-        <div className="absolute top-full left-0 w-full bg-white border-b-4 border-black flex flex-col p-6 gap-4 font-bold md:hidden">
+        <div className="absolute top-full left-0 w-full bg-white border-b-4 border-black flex flex-col p-6 gap-4 font-bold lg:hidden">
           {LINKS.map(([id, label]) => (
             <button
               key={id}
