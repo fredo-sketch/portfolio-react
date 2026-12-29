@@ -1,5 +1,6 @@
 import Marquee from '../components/Marquee';
 import ProjectCard from '../components/ProjectCard';
+import CertificateCard from '../components/CertificateCard';
 
 export default function Home() {
   // Fungsi buat scroll otomatis ke section myprojects
@@ -47,6 +48,18 @@ export default function Home() {
       link: "https://welink-merchant.vercel.app/"
     }
   ];
+const certificates = [
+  {
+    id: 1,
+    title: 'Full Stack Developer Bootcamp',
+    issuer: 'HariSenin.com',
+    year: '2026',
+    badgeColor: 'bg-neo-yellow',
+    pdfUrl: '/cert-harisenin.pdf',
+  },
+];
+
+
 
   return (
     <main>
@@ -108,6 +121,29 @@ export default function Home() {
           ))}
         </div>
       </section>
+      <section id="certificates" className="p-8 md:p-16 bg-neo-bg border-t-4 border-black">
+  <div className="max-w-4xl mx-auto">
+    <h2 className="text-4xl md:text-5xl font-bold uppercase mb-10 border-b-4 border-black inline-block pb-2">
+      My Certificates
+    </h2>
+
+    <div className="w-full">
+      {certificates.map((cert) => (
+        <CertificateCard
+  key={cert.id}
+  title={cert.title}
+  issuer={cert.issuer}
+  year={cert.year}
+  badgeColor={cert.badgeColor}
+  pdfUrl={cert.pdfUrl}
+  credentialUrl={cert.credentialUrl}
+/>
+
+      ))}
+    </div>
+  </div>
+</section>
+
     </main>
   );
 }
