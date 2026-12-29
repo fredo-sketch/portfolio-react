@@ -1,6 +1,7 @@
 let ctx;
 let muted = false;
 let lastHit = 0;
+let output;
 
 export const setMuted = (value) => { muted = value; };
 
@@ -8,7 +9,11 @@ export const setMuted = (value) => { muted = value; };
 export function unlock() {
   const Ctx = window.AudioContext || window.webkitAudioContext;
   if (!Ctx) return null;
-  ctx ??= new Ctx();
+  if (!ctx) {
+    ctx = new Ctx();
+    output = ctx.createDynamicsCompressor(); // biar suara numpuk nggak pecah
+    output.connect(ctx.destination);
+  }
   ctx.resume();
   return ctx;
 }
@@ -22,7 +27,7 @@ function tone(type, from, to, volume, length) {
   osc.frequency.exponentialRampToValueAtTime(to, now + length);
   gain.gain.setValueAtTime(volume, now);
   gain.gain.exponentialRampToValueAtTime(0.001, now + length);
-  osc.connect(gain).connect(ctx.destination);
+  osc.connect(gain).connect(output);
   osc.start(now);
   osc.stop(now + length);
 }
@@ -43,5 +48,5 @@ export function playBounce(speed) {
   if (performance.now() - lastHit < 25) return; // cegah suara numpuk di frame yang sama
   lastHit = performance.now();
   const pitch = 0.85 + Math.random() * 0.3; // sedikit acak biar nggak monoton
-  tone('sine', 220 * pitch, 90 * pitch, Math.min(0.05 + speed / 60, 0.35), 0.09);
+  tone('triangle', 320 * pitch, 130 * pitch, Math.min(0.3 + speed / 25, 0.9), 0.11);
 }
