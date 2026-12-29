@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { SiReact, SiTailwindcss, SiNodedotjs, SiExpress, SiMysql, SiFlutter } from 'react-icons/si';
+import { playPop, playBounce } from '../utils/sound';
 
 // Ganti isi daftar ini sesuai skill kamu
 const BALLS = [
@@ -45,8 +46,12 @@ export default function TechBalls() {
         b.x += b.vx;
         b.y += b.vy;
         b.vx *= 0.99;
-        if (b.x < 0 || b.x > maxX) b.vx *= -BOUNCE;
+        if (b.x < 0 || b.x > maxX) {
+          playBounce(Math.abs(b.vx));
+          b.vx *= -BOUNCE;
+        }
         if (b.y < 0 || b.y > maxY) {
+          playBounce(Math.abs(b.vy));
           b.vy *= -BOUNCE;
           b.vx *= 0.96;
         }
@@ -72,6 +77,7 @@ export default function TechBalls() {
 
           const speed = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
           if (speed < 0) {
+            playBounce(-speed);
             const impulse = speed * 0.9;
             a.vx += impulse * nx; a.vy += impulse * ny;
             b.vx -= impulse * nx; b.vy -= impulse * ny;
@@ -94,6 +100,7 @@ export default function TechBalls() {
 
   const grab = (i) => (e) => {
     e.currentTarget.setPointerCapture(e.pointerId);
+    playPop();
     const b = state.current[i];
     b.dragging = true;
     b.px = e.clientX;

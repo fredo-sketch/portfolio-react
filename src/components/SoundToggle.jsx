@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Volume2, VolumeX } from 'lucide-react';
+import { playClick, setMuted as setSoundMuted } from '../utils/sound';
 
 const KEY = 'sound-muted';
 const readMuted = () => {
@@ -8,31 +9,14 @@ const readMuted = () => {
 
 export default function SoundToggle() {
   const [muted, setMuted] = useState(readMuted);
-  const audioRef = useRef(null);
 
   useEffect(() => {
+    setSoundMuted(muted);
     try { localStorage.setItem(KEY, muted ? '1' : '0'); } catch { /* abaikan */ }
     if (muted) return;
 
-    // Bunyi "tik" pendek, dibuat langsung tanpa file audio
     const play = (e) => {
-      if (!e.target.closest('button, a')) return;
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!Ctx) return;
-      const ctx = (audioRef.current ??= new Ctx());
-      ctx.resume();
-
-      const now = ctx.currentTime;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(660, now);
-      osc.frequency.exponentialRampToValueAtTime(330, now + 0.06);
-      gain.gain.setValueAtTime(0.08, now); // volume, naikkan kalau kurang kedengeran
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
-      osc.connect(gain).connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.08);
+      if (e.target.closest('button, a')) playClick();
     };
 
     document.addEventListener('click', play, true);
