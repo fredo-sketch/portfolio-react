@@ -1,6 +1,7 @@
 import Marquee from '../components/Marquee';
 import ProjectCard from '../components/ProjectCard';
 import CertificateCard from '../components/CertificateCard';
+import TechBalls from '../components/TechBalls';
 
 export default function Home() {
   // Fungsi buat scroll otomatis ke section myprojects
@@ -73,8 +74,8 @@ const certificates = [
   return (
     <main>
       {/* Hero Section */}
-      <section className="flex flex-col md:flex-row border-b-4 border-black bg-neo-bg">
-        <div className="w-full md:w-1/2 p-8 md:p-16 flex flex-col justify-center order-2 md:order-1 border-t-4 md:border-t-0 md:border-r-4 border-black">
+      <section className="relative isolate overflow-hidden flex flex-col md:flex-row border-b-4 border-black bg-neo-bg">
+        <div className="w-full md:w-1/2 p-8 pb-24 md:p-16 md:pb-28 flex flex-col justify-center order-2 md:order-1 border-t-4 md:border-t-0 md:border-r-4 border-black">
           <h1 className="text-5xl md:text-7xl font-bold uppercase leading-tight mb-6">
             Fullstack Developer
           </h1>
@@ -102,6 +103,7 @@ const certificates = [
           </div>
           <div className="absolute top-10 right-10 md:top-20 md:right-20 w-24 h-24 bg-neo-pink rounded-full border-4 border-black"></div>
         </div>
+        <TechBalls />
       </section>
 
       {/* Marquee Teks Gerak */}

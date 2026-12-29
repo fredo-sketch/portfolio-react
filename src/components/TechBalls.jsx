@@ -1,0 +1,136 @@
+import { useEffect, useRef } from 'react';
+
+// Ganti isi daftar ini sesuai skill kamu
+const BALLS = [
+  { label: 'React', color: 'bg-neo-yellow' },
+  { label: 'Tailwind', color: 'bg-neo-green' },
+  { label: 'Node', color: 'bg-neo-pink' },
+  { label: 'Express', color: 'bg-white' },
+  { label: 'MySQL', color: 'bg-neo-yellow' },
+  { label: 'Flutter', color: 'bg-neo-green' },
+];
+
+const GRAVITY = 0.5;
+const BOUNCE = 0.75;
+const clamp = (v, min, max) => Math.min(Math.max(v, min), max);
+
+export default function TechBalls() {
+  const boxRef = useRef(null);
+  const ballRefs = useRef([]);
+  const state = useRef([]);
+
+  useEffect(() => {
+    const box = boxRef.current;
+    state.current = BALLS.map((_, i) => ({
+      x: ((i + 0.5) / BALLS.length) * box.clientWidth - 36,
+      y: 20 + (i % 3) * 40,
+      vx: (Math.random() - 0.5) * 6,
+      vy: 0,
+      dragging: false,
+    }));
+
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let frame;
+
+    function tick() {
+      const balls = state.current;
+      const size = ballRefs.current[0].offsetWidth;
+      const maxX = box.clientWidth - size;
+      const maxY = box.clientHeight - size;
+
+      balls.forEach((b) => {
+        if (b.dragging) return;
+        if (!calm) b.vy += GRAVITY;
+        b.x += b.vx;
+        b.y += b.vy;
+        b.vx *= 0.99;
+        if (b.x < 0 || b.x > maxX) b.vx *= -BOUNCE;
+        if (b.y < 0 || b.y > maxY) {
+          b.vy *= -BOUNCE;
+          b.vx *= 0.96;
+        }
+        b.x = clamp(b.x, 0, maxX);
+        b.y = clamp(b.y, 0, maxY);
+      });
+
+      // tabrakan antar bola
+      for (let i = 0; i < balls.length; i += 1) {
+        for (let j = i + 1; j < balls.length; j += 1) {
+          const a = balls[i];
+          const b = balls[j];
+          const dx = b.x - a.x;
+          const dy = b.y - a.y;
+          const dist = Math.hypot(dx, dy) || 0.01;
+          if (dist >= size) continue;
+
+          const nx = dx / dist;
+          const ny = dy / dist;
+          const push = (size - dist) / 2;
+          if (!a.dragging) { a.x -= nx * push; a.y -= ny * push; }
+          if (!b.dragging) { b.x += nx * push; b.y += ny * push; }
+
+          const speed = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
+          if (speed < 0) {
+            const impulse = speed * 0.9;
+            a.vx += impulse * nx; a.vy += impulse * ny;
+            b.vx -= impulse * nx; b.vy -= impulse * ny;
+          }
+        }
+      }
+
+      balls.forEach((b, i) => {
+        b.x = clamp(b.x, 0, maxX);
+        b.y = clamp(b.y, 0, maxY);
+        ballRefs.current[i].style.transform = `translate(${b.x}px, ${b.y}px)`;
+      });
+
+      frame = requestAnimationFrame(tick);
+    }
+
+    tick();
+    return () => cancelAnimationFrame(frame);
+  }, []);
+
+  const grab = (i) => (e) => {
+    e.currentTarget.setPointerCapture(e.pointerId);
+    const b = state.current[i];
+    b.dragging = true;
+    b.px = e.clientX;
+    b.py = e.clientY;
+    b.vx = 0;
+    b.vy = 0;
+  };
+
+  const move = (i) => (e) => {
+    const b = state.current[i];
+    if (!b.dragging) return;
+    b.vx = clamp(e.clientX - b.px, -30, 30);
+    b.vy = clamp(e.clientY - b.py, -30, 30);
+    b.x += e.clientX - b.px;
+    b.y += e.clientY - b.py;
+    b.px = e.clientX;
+    b.py = e.clientY;
+  };
+
+  const drop = (i) => () => {
+    state.current[i].dragging = false;
+  };
+
+  return (
+    <div ref={boxRef} className="absolute inset-0 z-20 overflow-hidden pointer-events-none">
+      {BALLS.map((ball, i) => (
+        <div
+          key={ball.label}
+          ref={(el) => { ballRefs.current[i] = el; }}
+          onPointerDown={grab(i)}
+          onPointerMove={move(i)}
+          onPointerUp={drop(i)}
+          onPointerCancel={drop(i)}
+          className={`${ball.color} absolute top-0 left-0 w-14 h-14 md:w-20 md:h-20 rounded-full border-4 border-black flex items-center justify-center text-[10px] md:text-xs font-bold uppercase select-none touch-none cursor-grab active:cursor-grabbing pointer-events-auto`}
+        >
+          {ball.label}
+        </div>
+      ))}
+    </div>
+  );
+}
