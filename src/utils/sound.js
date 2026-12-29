@@ -44,8 +44,8 @@ export function playPop() {
 
 // Bola mantul: "duk" empuk seperti bola karet
 const BOUNCE_SOUND = {
-  floor: 0.5, // volume maksimal kena lantai
-  other: 0.18, // volume maksimal kena bola/dinding
+  floor: 0.8, // volume maksimal kena lantai
+  other: 0.3, // volume maksimal kena bola/dinding
   minSpeed: 3, // benturan lebih pelan dari ini diam
   gap: 90, // jeda minimal antar bunyi (ms)
 };
@@ -60,9 +60,9 @@ export function playBounce(speed, floor = false) {
   const now = ctx.currentTime;
   const osc = ctx.createOscillator();
   const gain = ctx.createGain();
-  osc.type = 'sine';
-  osc.frequency.setValueAtTime(floor ? 210 : 280, now);
-  osc.frequency.exponentialRampToValueAtTime(floor ? 75 : 140, now + 0.12);
+  osc.type = 'triangle';
+  osc.frequency.setValueAtTime(floor ? 420 : 520, now);
+  osc.frequency.exponentialRampToValueAtTime(floor ? 180 : 280, now + 0.12);
   gain.gain.setValueAtTime(0.001, now);
   gain.gain.exponentialRampToValueAtTime(volume, now + 0.008); // awalan halus, tanpa "cetek"
   gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
