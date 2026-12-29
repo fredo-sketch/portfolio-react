@@ -43,10 +43,10 @@ export function playPop() {
 }
 
 // Bola mantul/tabrakan: tiap benturan bunyi, makin kencang makin keras
-export function playBounce(speed) {
+export function playBounce(speed, floor = false) {
   if (muted || !ctx || speed < 1.2) return;
   if (performance.now() - lastHit < 25) return; // cegah suara numpuk di frame yang sama
   lastHit = performance.now();
   const pitch = 0.85 + Math.random() * 0.3; // sedikit acak biar nggak monoton
-  tone('triangle', 320 * pitch, 130 * pitch, Math.min(0.12 + speed / 50, 0.45), 0.11);
+  tone('triangle', 320 * pitch, 130 * pitch, floor ? Math.min(0.35 + speed / 30, 0.8) : Math.min(0.12 + speed / 50, 0.45), 0.11);
 }

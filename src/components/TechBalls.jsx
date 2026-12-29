@@ -55,7 +55,7 @@ export default function TechBalls() {
           b.vx *= -BOUNCE;
         }
         if (b.y < 0 || b.y > maxY) {
-          playBounce(Math.abs(b.vy));
+          playBounce(Math.abs(b.vy), true); // kena lantai/atap
           b.vy *= -BOUNCE;
           b.vx *= 0.96;
         }
